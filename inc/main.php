@@ -53,13 +53,13 @@ class wpcHideDlm {
 	     * $query['meta_value']	= 'dlm_uploads';
 	     * $query['meta_compare']	= 'NOT LIKE';
 	     */
-	    $query_array['meta_query'] = array(
-	    	array(
-	    		'key'		=> '_wp_attached_file',
-	    		'value'		=> 'dlm_uploads',
-	    		'compare'	=> 'NOT LIKE'
-	    	)
+	    $meta_query = ( isset( $query_array['meta_query'] ) && is_array( $query_array['meta_query'] ) ) ? $query_array['meta_query'] : array();
+	    $meta_query[] = array(
+	    	'key'		=> '_wp_attached_file',
+	    	'value'		=> 'dlm_uploads',
+	    	'compare'	=> 'NOT LIKE'
 	    );
+	    $query_array['meta_query'] = $meta_query;
 	    
 		return $query_array;
 	}
@@ -70,7 +70,7 @@ class wpcHideDlm {
 	 * @param object $wp_query
 	 * @return void
 	 */
-	public function hide_dlm_media_list_view( &$wp_query ) {
+	public function hide_dlm_media_list_view( $wp_query ) {
 		
 		if ( ! is_admin() ) {
 	        return;
@@ -80,13 +80,19 @@ class wpcHideDlm {
         	return;
     	}
     
+    	if ( ! function_exists( 'get_current_screen' ) ) {
+			return;
+		}
     	$screen = get_current_screen();
     	if ( ! $screen || 'upload' !== $screen->id || 'attachment' !== $screen->post_type ) {
         	return;
 		}
 		
 		/** Modify existing meta query **/
-		$meta_query = $wp_query->get('meta_query');
+		$meta_query = $wp_query->get( 'meta_query' );
+		if ( ! is_array( $meta_query ) ) {
+			$meta_query = array(); // WP_Query::get() renvoie '' par défaut : [] sur une chaîne = erreur fatale depuis PHP 7.1
+		}
 		$meta_query[] = array(
     		'key'		=> '_wp_attached_file',
     		'value'		=> 'dlm_uploads',

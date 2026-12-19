@@ -2,13 +2,13 @@
 /**
  *	@package WP&Co Hide DLM downloads in WP Media Library
  *	@author Celyan
- *	@version 0.0.1
+ *	@version 0.0.2
  */
 /*
  Plugin Name: WP&Co Hide DLM downloads in WP Media Library
  Plugin URI: https://github.com/Celyan-SAS/hide-dlm-downloads-in-wp-media-library
  Description: This WordPress plugin hides files managed by the Download Monitor plugin in the WP Media library admin
- Version: 0.0.1
+ Version: 0.0.2
  Author: Yann Dubois
  Author URI: https://wordpressandco.fr/
  License: GPL2
